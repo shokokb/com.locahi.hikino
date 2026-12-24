@@ -1,0 +1,294 @@
+  html {
+      scroll-behavior: smooth;
+  }
+
+  :root {
+      font-family: "Noto Sans JP", "Hiragino Kaku Gothic ProN", sans-serif;
+      color: #304538;
+      background: #fbfaf5;
+      font-synthesis: none;
+  }
+
+  ::before,
+  ::after {
+      box-sizing: border-box;
+  }
+
+  body {
+      margin: 0;
+      line-height: 1.8;
+  }
+
+  a {
+      color: inherit;
+      text-decoration: none;
+  }
+
+  /* ヘッダー */
+  header {
+      min-height: 82px;
+      padding: 16px 6%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid rgba(49, 84, 60, 0.08);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+  }
+
+  .logo {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: #345b43;
+      white-space: nowrap;
+  }
+
+  .logo span {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 500;
+  }
+
+  nav {
+      display: flex;
+      gap: 24px;
+      font-size: 0.9rem;
+  }
+
+  nav a {
+      white-space: nowrap;
+  }
+
+  nav a:hover {
+      color: #42694d;
+  }
+
+  .header-contact,
+  .primary-button {
+      display: inline-block;
+      background: #42694d;
+      color: #fff;
+      padding: 11px 22px;
+      border-radius: 30px;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: background-color 0.2s ease;
+  }
+
+  .header-contact:hover,
+  .primary-button:hover {
+      background: #31543c;
+  }
+
+  /* メインビジュアル */
+  .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+      align-items: center;
+      gap: 40px;
+      padding: 70px 7%;
+      background: #edf1e5;
+  }
+
+  .hero-content {
+      max-width: 590px;
+  }
+
+  .eyebrow {
+      margin: 0;
+      color: #a18a3d;
+      font-size: 0.8rem;
+      letter-spacing: 0.15em;
+      font-weight: 700;
+  }
+
+  h1 {
+      margin: 14px 0 20px;
+      font-size: clamp(2rem, 4.5vw, 3.4rem);
+      line-height: 1.45;
+      color: #31543c;
+      letter-spacing: 0.01em;
+      word-break: auto-phrase;
+  }
+
+  .lead {
+      margin: 0 0 30px;
+      font-size: 1.05rem;
+  }
+
+  .hero-photo img {
+      display: block;
+      width: 100%;
+      height: 430px;
+      object-fit: cover;
+      border-radius: 24px;
+  }
+
+  /* 共通セクション */
+  .section-block {
+      padding: 85px 10%;
+      text-align: center;
+      scroll-margin-top: 86px;
+  }
+
+  h2 {
+      margin: 10px 0 0;
+      color: #31543c;
+      font-size: clamp(1.6rem, 3vw, 2rem);
+  }
+
+  /* 事業所紹介 */
+  .intro-text {
+      max-width: 700px;
+      margin: 24px auto 0;
+  }
+
+  /* 相談支援 */
+  .services {
+      background: #f0f1e9;
+  }
+
+  .service-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+      max-width: 1080px;
+      margin: 40px auto 0;
+      text-align: left;
+  }
+
+  .service-grid article {
+      padding: 30px;
+      background: #fff;
+      border-radius: 16px;
+  }
+
+  .service-grid article>span {
+      color: #b49a4d;
+      font-weight: 800;
+  }
+
+  .service-grid h3 {
+      margin: 8px 0 10px;
+      color: #42694d;
+  }
+
+  .service-grid p {
+      margin: 0;
+  }
+
+  /* お知らせ */
+  .news p:last-child {
+      margin: 20px 0 0;
+  }
+
+  /* アクセス */
+  .access {
+      background: #edf1e5;
+  }
+
+  .access-info {
+      margin: 28px auto 0;
+      max-width: 520px;
+  }
+
+  .access-info p {
+      margin: 6px 0;
+  }
+
+  .office-name {
+      font-weight: 700;
+      color: #31543c;
+  }
+
+  .access-actions {
+      margin: 24px 0 28px;
+  }
+
+  .map-container {
+      max-width: 920px;
+      margin: 0 auto;
+      border-radius: 20px;
+      overflow: hidden;
+      background: #fff;
+  }
+
+  .map-container iframe {
+      display: block;
+      width: 100%;
+      height: 400px;
+  }
+
+  /* お問い合わせ */
+  .contact {
+      background: #fbfaf5;
+  }
+
+  .contact-note {
+      margin: 18px 0 0;
+      color: #42694d;
+      font-weight: 600;
+  }
+
+  /* フッター */
+  footer {
+      padding: 25px;
+      text-align: center;
+      background: #31543c;
+      color: #fff;
+      font-size: 0.8rem;
+  }
+
+  footer p {
+      margin: 0;
+  }
+
+  /* スマートフォン */
+  @media (max-width: 760px) {
+      header {
+          flex-wrap: wrap;
+          padding: 15px 5%;
+          gap: 12px;
+      }
+
+      nav {
+          order: 3;
+          width: 100%;
+          overflow-x: auto;
+          gap: 18px;
+          padding-bottom: 4px;
+      }
+
+      .header-contact {
+          font-size: 0.8rem;
+          padding: 8px 13px;
+      }
+
+      .hero {
+          grid-template-columns: 1fr;
+          gap: 25px;
+          padding: 45px 7%;
+      }
+
+      .hero-photo img {
+          height: 260px;
+          border-radius: 18px;
+      }
+
+      .section-block {
+          padding: 60px 7%;
+          scroll-margin-top: 112px;
+      }
+
+      .service-grid {
+          grid-template-columns: 1fr;
+      }
+
+      .map-container iframe {
+          height: 280px;
+      }
+  }
