@@ -186,6 +186,102 @@
       margin: 20px 0 0;
   }
 
+  /* お知らせ */
+  .news {
+      background: #fbfaf5;
+  }
+
+  .news-list {
+      list-style: none;
+      max-width: 820px;
+      margin: 36px auto 0;
+      padding: 0;
+      text-align: left;
+      border-top: 1px solid rgba(49, 84, 60, 0.14);
+  }
+
+  .news-item {
+      display: grid;
+      grid-template-columns: 112px minmax(0, 1fr);
+      column-gap: 24px;
+      row-gap: 8px;
+      padding: 24px 4px;
+      border-bottom: 1px solid rgba(49, 84, 60, 0.14);
+      align-items: baseline;
+  }
+
+  .news-item time {
+      font-size: 0.875rem;
+      font-variant-numeric: tabular-nums;
+      color: #6b7d70;
+      white-space: nowrap;
+  }
+
+  .news-item h3 {
+      margin: 0;
+      font-size: 1.1rem;
+      line-height: 1.5;
+      color: #31543c;
+      overflow-wrap: anywhere;
+  }
+
+  .news-body {
+      grid-column: 2;
+      font-size: 0.95rem;
+      line-height: 1.75;
+      color: #304538;
+      overflow-wrap: anywhere;
+  }
+
+  .news-body :is(p, ul, ol, blockquote, pre, table) {
+      margin: 0 0 12px;
+  }
+
+  .news-body :last-child {
+      margin-bottom: 0;
+  }
+
+  .news-body a {
+      color: #42694d;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+  }
+
+  .news-body a:hover {
+      color: #31543c;
+  }
+
+  .news-body img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      border-radius: 12px;
+  }
+
+  .news-body table {
+      display: block;
+      max-width: 100%;
+      overflow-x: auto;
+      border-collapse: collapse;
+  }
+
+  @media (max-width: 760px) {
+      .news-list {
+          margin-top: 28px;
+      }
+
+      .news-item {
+          grid-template-columns: minmax(0, 1fr);
+          row-gap: 6px;
+          padding: 20px 0;
+      }
+
+      .news-body {
+          grid-column: 1;
+          font-size: 0.92rem;
+      }
+  }
+
   /* アクセス */
   .access {
       background: #edf1e5;

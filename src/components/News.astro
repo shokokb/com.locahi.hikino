@@ -1,4 +1,20 @@
 ---
+import { client } from "../lib/microcms";
+
+type News = {
+  id: string;
+  title: string;
+  body: string;
+  date: string;
+};
+
+const { contents } = await client.getList<News>({
+  endpoint: "news",
+  queries: {
+    limit: 5,
+    orders: "-date",
+  },
+});
 ---
 
 <!-- お知らせ -->
@@ -6,4 +22,20 @@
   <p class="eyebrow">NEWS</p>
   <h2>お知らせ</h2>
   <p>事業所からのお知らせを掲載していきます。</p>
+
+  {contents.length > 0 ? (
+    <ul class="news-list">
+      {contents.map((item) => (
+        <li class="news-item">
+          <time datetime={item.date}>
+            {new Date(item.date).toLocaleDateString("ja-JP")}
+          </time>
+          <h3>{item.title}</h3>
+          <div class="news-body" set:html={item.body} />
+        </li>
+      ))}
+    </ul>
+  ) : (
+    <p>現在、お知らせはありません。</p>
+  )}
 </section>
