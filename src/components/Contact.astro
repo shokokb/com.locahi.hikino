@@ -1,10 +1,53 @@
+
 ---
 ---
 
-<!-- フォーム -->
+<!-- お問い合わせ -->
 <section class="contact section-block" id="contact">
-  <p class="eyebrow">3営業日中にお返しいたします</p>
-  <h2>メールフォーム</h2>
-  <p>未実装</p>
-  <!--p class="contact-note">hikino2026@gmail.com</p-->
+  <p class="eyebrow">CONTACT</p>
+  <h2>お問い合わせ</h2>
+  <p>
+    ご相談やご質問など、お気軽にお問い合わせください。
+    お急ぎの場合はお電話でも承っております。
+  </p>
+
+  <div class="contact-form">
+    <div class="form-group">
+      <label for="name">お名前</label>
+      <input id="name" type="text" placeholder="例：山田 花子" disabled />
+    </div>
+
+    <div class="form-group">
+      <label for="email">メールアドレス</label>
+      <input id="email" type="email" placeholder="例：example@email.com" disabled />
+    </div>
+
+    <div class="form-group">
+      <label for="phone">電話番号</label>
+      <input id="phone" type="tel" placeholder="例：090-1234-5678" disabled />
+    </div>
+
+    <div class="form-group">
+      <label for="message">お問い合わせ内容</label>
+      <textarea
+        id="message"
+        rows="5"
+        placeholder="お問い合わせの概要をご入力ください。"
+        disabled
+      ></textarea>
+    </div>
+
+    <p class="form-notice">
+      ※メールフォームは現在準備中です。相談内容の詳細や個人情報は入力しないでください。
+    </p>
+
+    <button type="button" class="form-submit" disabled>
+      送信機能準備中
+    </button>
+  </div>
+
+  <div class="contact-phone">
+    <p>お急ぎの場合はお電話ください</p>
+    <a href="tel:0543684660">054-368-4660</a>
+  </div>
 </section>
