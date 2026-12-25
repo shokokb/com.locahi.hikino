@@ -17,6 +17,34 @@ const {
 const siteUrl = Astro.site?.toString() ?? "https://com-locahi-hikino.web.app/";
 const canonicalURL = new URL(Astro.url.pathname, siteUrl);
 const ogImageURL = new URL(ogImage, siteUrl);
+
+// ※住所・電話番号・営業時間は実際のページ表記と完全に一致させてください
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  name: "相談支援事業所 ひきのー｜LOKAHI",
+  description: description,
+  url: siteUrl,
+  logo: new URL("/favicon.png", siteUrl).toString(),
+  image: ogImageURL.toString(),
+  telephone: "054-368-4660",
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "由比244-63",
+    addressLocality: "静岡県静岡市清水区",
+    addressRegion: "静岡県",
+    postalCode: "421-3103",
+    addressCountry: "JP",
+  },
+  openingHoursSpecification: [
+    {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+      opens: "09:00",
+      closes: "17:00",
+    },
+  ],
+};
 ---
 
 <!doctype html>
@@ -27,6 +55,7 @@ const ogImageURL = new URL(ogImage, siteUrl);
     <meta name="description" content={description} />
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="canonical" href={canonicalURL.toString()} />
+    <link rel="sitemap" href="/sitemap-index.xml" />
     <title>{title}</title>
 
     <!-- OGP -->
@@ -42,8 +71,9 @@ const ogImageURL = new URL(ogImage, siteUrl);
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImageURL.toString()} />
-
-    <link rel="sitemap" href="/sitemap-index.xml" />
+    
+    <!-- JSON-LD -->
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   </head>
 
   <body>
