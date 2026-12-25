@@ -1,43 +1,39 @@
-# Astro Starter Kit: Minimal
+# 相談支援事業所 ひきのー｜LOKAHI
 
-```sh
-npm create astro@latest -- --template minimal
-```
+相談支援事業所 ひきのー（LOKAHI）の公式サイトです。Astro で構築し、Firebase Hosting で公開しています。
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## 文書
 
-## 🚀 Project Structure
+- [x] README.md（開発環境構築）
+- [ ] DEPLOY.md（デプロイ手順）
+- [ ] CMS_GUIDE.md（お知らせ更新方法）
+- [ ] ACCOUNT_LIST.md（管理サービス一覧）
+- [ ] OPERATION_GUIDE.md（運用マニュアル）
 
-Inside of your Astro project, you'll see the following folders and files:
+## 技術スタック
+
+- **フレームワーク**: Astro
+- **ホスティング**: Firebase Hosting
+- **サイトマップ**: `@astrojs/sitemap`
+
+## プロジェクト構成
 
 ```text
 /
 ├── public/
+│   ├── favicon.png
+│   ├── ogp.png          # OGP画像（1200×630px）
+│   └── robots.txt       # クローラー向け案内
 ├── src/
-│   └── pages/
-│       └── index.astro
+│   ├── components/      # 再利用可能なUIコンポーネント
+│   ├── layouts/
+│   │   └── BaseLayout.astro
+│   ├── pages/           # ルーティング対象のページ
+│   └── styles/
+│       └── global.css
+├── astro.config.mjs     # site URL・sitemap 等の設定
+├── firebase.json        # Firebase Hosting 設定
 └── package.json
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
-
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
