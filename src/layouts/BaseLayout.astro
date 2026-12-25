@@ -1,16 +1,22 @@
-
 ---
 import "../styles/global.css";
 
 interface Props {
   title?: string;
   description?: string;
+  ogImage?: string;
 }
 
 const {
   title = "相談支援事業所 ひきのー｜LOKAHI",
   description = "相談支援事業所 ひきのー。お子さまとご家族の暮らしに寄り添い、一緒に考える相談支援を行っています。",
+  ogImage = "/ogp.png",
 } = Astro.props;
+
+// TODO: astro.config の site 設定または環境変数に統一する
+const siteUrl = Astro.site?.toString() ?? "https://com-locahi-hikino.web.app/";
+const canonicalURL = new URL(Astro.url.pathname, siteUrl);
+const ogImageURL = new URL(ogImage, siteUrl);
 ---
 
 <!doctype html>
@@ -20,7 +26,22 @@ const {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="canonical" href={canonicalURL.toString()} />
     <title>{title}</title>
+
+    <!-- OGP -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalURL.toString()} />
+    <meta property="og:site_name" content="LOKAHI" />
+    <meta property="og:image" content={ogImageURL.toString()} />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageURL.toString()} />
   </head>
 
   <body>
