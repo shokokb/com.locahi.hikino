@@ -1,11 +1,12 @@
 # 相談支援事業所 ひきのー｜LOKAHI
 
-相談支援事業所 ひきのー（LOKAHI）の公式サイトです。Astro で構築し、Firebase Hosting で公開しています。
+相談支援事業所 ひきのー（LOKAHI）の公式サイトです。Astro で構築し、Firebase Hosting で公開しています。お知らせ記事は microCMS の API 連携で管理しています。
 
 ## 技術スタック
 
 - **フレームワーク**: Astro
 - **ホスティング**: Firebase Hosting
+- **ヘッドレスCMS**: microCMS（お知らせ管理）
 - **サイトマップ**: `@astrojs/sitemap`
 
 ## プロジェクト構成
@@ -37,6 +38,11 @@ npm run dev
 
 起動後、`http://localhost:4321` でローカル確認できます。
 
+## お知らせの更新（microCMS）
+
+お知らせは microCMS から API 連携で取得・表示しています。
+実際の記事作成・修正・公開の手順については、IT専門でない担当者様向けの [CMS_GUIDE.md](./CMS_GUIDE.md) を参照してください。
+
 ## コマンド一覧
 
 すべてプロジェクトルートで実行します。
@@ -54,6 +60,6 @@ npm run dev
 
 - [x] README.md（開発環境構築）
 - [ ] DEPLOY.md（デプロイ手順）
-- [ ] CMS_GUIDE.md（お知らせ更新方法）
+- [x][CMS_GUIDE.md（お知らせ更新方法）](./docs/CMS_GUIDE.md)
 - [ ] ACCOUNT_LIST.md（管理サービス一覧）
 - [ ] OPERATION_GUIDE.md（運用マニュアル）
