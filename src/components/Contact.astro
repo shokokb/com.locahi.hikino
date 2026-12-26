@@ -1,5 +1,6 @@
-
 ---
+const FUNCTION_URL =
+  "https://asia-northeast1-com-locahi-hikino.cloudfunctions.net/sendContact";
 ---
 
 <!-- お問い合わせ -->
@@ -11,43 +12,130 @@
     お急ぎの場合はお電話でも承っております。
   </p>
 
-  <div class="contact-form">
+  <form
+    class="contact-form"
+    id="contact-form"
+    data-endpoint={FUNCTION_URL}
+    novalidate
+  >
     <div class="form-group">
       <label for="name">お名前</label>
-      <input id="name" type="text" placeholder="例：山田 花子" disabled />
+      <input
+        id="name"
+        name="name"
+        type="text"
+        placeholder="例：山田 花子"
+        required
+      />
     </div>
 
     <div class="form-group">
       <label for="email">メールアドレス</label>
-      <input id="email" type="email" placeholder="例：example@email.com" disabled />
+      <input
+        id="email"
+        name="email"
+        type="email"
+        placeholder="例：example@email.com"
+        required
+      />
     </div>
 
     <div class="form-group">
       <label for="phone">電話番号</label>
-      <input id="phone" type="tel" placeholder="例：090-1234-5678" disabled />
+      <input
+        id="phone"
+        name="phone"
+        type="tel"
+        placeholder="例：090-1234-5678"
+      />
     </div>
 
     <div class="form-group">
       <label for="message">お問い合わせ内容</label>
       <textarea
         id="message"
+        name="message"
         rows="5"
         placeholder="お問い合わせの概要をご入力ください。"
-        disabled
+        required
       ></textarea>
     </div>
 
-    <p class="form-notice">
-      ※メールフォームは現在準備中です。相談内容の詳細や個人情報は入力しないでください。
+    <p class="form-notice" id="form-status" role="status" aria-live="polite">
+      ※テスト送信中です。送信完了後、担当者から折り返しご連絡いたします。
     </p>
 
-    <button type="button" class="form-submit" disabled>
-      送信機能準備中
+    <button type="submit" class="form-submit" id="form-submit">
+      送信する
     </button>
-  </div>
+  </form>
 
   <div class="contact-phone">
     <p>お急ぎの場合はお電話ください</p>
     <a href="tel:0543684660">054-368-4660</a>
   </div>
 </section>
+
+<script>
+  const form = document.getElementById("contact-form");
+  const statusEl = document.getElementById("form-status");
+  const submitBtn = document.getElementById("form-submit");
+
+  if (
+    form instanceof HTMLFormElement &&
+    statusEl &&
+    submitBtn instanceof HTMLButtonElement
+  ) {
+    const endpoint = form.dataset.endpoint;
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      if (!endpoint) {
+        statusEl.textContent = "送信先URLが設定されていません。";
+        return;
+      }
+
+      if (!form.reportValidity()) {
+        return;
+      }
+
+      const data = new FormData(form);
+      const payload = {
+        name: String(data.get("name") ?? "").trim(),
+        email: String(data.get("email") ?? "").trim(),
+        phone: String(data.get("phone") ?? "").trim(),
+        message: String(data.get("message") ?? "").trim(),
+      };
+
+      submitBtn.disabled = true;
+      const originalLabel = submitBtn.textContent;
+      submitBtn.textContent = "送信中...";
+      statusEl.textContent = "送信しています...";
+
+      try {
+        const res = await fetch(endpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        const json = await res.json().catch(() => ({}));
+
+        if (res.ok && json.ok) {
+          statusEl.textContent =
+            "送信が完了しました。お問い合わせありがとうございます。";
+          form.reset();
+        } else {
+          statusEl.textContent =
+            json.error || "送信に失敗しました。時間をおいてお試しください。";
+        }
+      } catch {
+        statusEl.textContent =
+          "通信エラーが発生しました。ネットワーク状況をご確認ください。";
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = originalLabel || "送信する";
+      }
+    });
+  }
+</script>

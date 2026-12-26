@@ -1,5 +1,7 @@
 {
   "projects": {
     "default": "com-locahi-hikino"
-  }
+  },
+  "targets": {},
+  "etags": {}
 }
