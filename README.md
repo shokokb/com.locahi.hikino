@@ -62,4 +62,4 @@ npm run dev
 - [x][DEPLOY.md（デプロイ手順）](./docs/DEPLOY.md)
 - [x][CMS_GUIDE.md（お知らせ更新方法）](./docs/CMS_GUIDE.md)
 - [x][ACCOUNT_LIST.md（管理サービス一覧）](./docs/ACCOUNT_LIST.md)
-- [ ] OPERATION_GUIDE.md（運用マニュアル）
+- [x][OPERATION_GUIDE.md（運用マニュアル）](./docs/OPERATION_GUIDE.md)
