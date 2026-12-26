@@ -59,7 +59,7 @@ npm run dev
 ## ドキュメント管理
 
 - [x] README.md（開発環境構築）
-- [x] DEPLOY.md（デプロイ手順）
+- [x][DEPLOY.md（デプロイ手順）](./docs/DEPLOY.md)
 - [x][CMS_GUIDE.md（お知らせ更新方法）](./docs/CMS_GUIDE.md)
 - [ ] ACCOUNT_LIST.md（管理サービス一覧）
 - [ ] OPERATION_GUIDE.md（運用マニュアル）
