@@ -41,7 +41,7 @@ npm run dev
 ## お知らせの更新（microCMS）
 
 お知らせは microCMS から API 連携で取得・表示しています。
-実際の記事作成・修正・公開の手順については、IT専門でない担当者様向けの [CMS_GUIDE.md](./CMS_GUIDE.md) を参照してください。
+実際の記事作成・修正・公開の手順については、IT専門でない担当者様向けの [CMS_GUIDE.md](./docs/CMS_GUIDE.md) を参照してください。
 
 ## コマンド一覧
 
